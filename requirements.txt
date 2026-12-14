@@ -1,0 +1,19 @@
+ultralytics>=8.3,<9
+opencv-python>=4.9
+numpy>=1.26,<2.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.6
+python-multipart
+pyyaml
+python-dotenv
+streamlit>=1.33
+plotly>=5.20
+pandas>=2.2
+requests
+psutil
+pytest
+pytest-cov
+httpx
+easyocr        # optional module

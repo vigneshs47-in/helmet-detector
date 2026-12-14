@@ -1,0 +1,31 @@
+# Python / Virtualenv
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dataset, Weights, Outputs
+data/
+models/*.pt
+evidence/
+reports/
+runs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Runtime logs & IPC
+logs/*.log*
+logs/heartbeat.json
+logs/control.json
+logs/control_ack.json
+logs/latest_frame.jpg
+logs/reference_frame.jpg
+
+# Secrets
+.env

@@ -1,0 +1,51 @@
+model:
+  weights: models/best.pt
+  fallback_weights: yolov8n.pt        # demo only if best.pt missing
+  imgsz: 640
+  conf: 0.45
+  iou: 0.5
+  device: auto                         # auto | cpu | 0
+  tracker: bytetrack.yaml
+class_map:                             # dataset names -> internal roles (case-insensitive)
+  helmet: ["helmet", "with helmet", "with_helmet"]
+  no_helmet: ["no_helmet", "without helmet", "without_helmet", "head"]
+  rider: ["rider", "person"]
+  motorcycle: ["motorcycle", "motorbike", "bike"]
+stream:
+  source: 0                            # webcam index | file | rtsp url
+  frame_skip: 1
+  resize_width: 960
+  reconnect_seconds: 5
+violation:
+  vote_window: 15
+  min_votes_ratio: 0.6
+  min_track_age: 8
+  min_decisive_votes: 5
+  cooldown_seconds: 60
+  head_region_ratio: 0.35
+  min_helmet_iou: 0.15
+evidence: {dir: evidence, blur_faces: false, jpeg_quality: 90, retention_days: 90}
+database: {url: "sqlite:///helmet.db"}
+plate_ocr: {enabled: false, weights: models/plate.pt, languages: ["en"], min_conf: 0.4}
+alerts: {enabled: false, email_to: [], min_interval_seconds: 120}
+api: {host: 0.0.0.0, port: 8000}
+sentinel:
+  enabled: true
+  manage_pipeline: false
+  check_intervals: {stream: 5, quality: 30, performance: 10, model: 300, storage: 600, anomaly: 300, api: 30}
+  thresholds:
+    heartbeat_max_age_s: 15
+    frame_max_age_s: 10
+    frozen_diff: 0.5
+    min_fps_warn: 8
+    min_fps_critical: 3
+    blur_laplacian_min: 60
+    brightness_min: 40
+    glare_fraction_max: 0.25
+    ssim_min: 0.6
+    disk_warn_pct: 15
+    disk_critical_pct: 5
+    conf_drop_pct: 15
+  recovery: {max_actions_per_hour: 6, auto_cleanup: false}
+  escalation: {realert_minutes: 30, quiet_hours: "22:00-06:00", webhook_url: "", email: false}
+  reports: {daily_time: "08:00", weekly_day: "mon", email: false, llm_summary: false}
